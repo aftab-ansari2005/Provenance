@@ -13,4 +13,4 @@ Why it should suit local models:
 
 In a 16-case pilot built from real guard removals that were later reverted, an agent with the tool kept the guard in 22 of 32 runs against 16 of 32 without, and finished as many tasks. That agent was Gemini Flash, not a local model. Our local-model run with qwen3:4b is in the compatibility table in the README.
 
-`uv tool install whyblame && whyblame init`. Repo: https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence
+`uv tool install whyblame && whyblame init`. Repo: https://github.com/aftab-ansari2005/Provenance

@@ -35,7 +35,7 @@
 - A cosmetic, rename or move change never counts as either one.
 - Each line can also be labelled `ambiguous`, and those are reported separately rather than dropped.
 - Annotators must not see which method produced which answer.
-- At least two people independently label an overlapping 25% of lines, and we report Cohen's kappa. **Aniket labels the full set, and a teammate needs to label the overlap.** An LLM must not stand in as the second annotator.
+- At least two people independently label an overlapping 25% of lines, and we report Cohen's kappa. **Aftab labels the full set, and a teammate needs to label the overlap.** An LLM must not stand in as the second annotator.
 - We write the rules down and try them on 20 lines before the main pass.
 
 **Baselines:** the ladder B0 to B3 in [04-provenance-engine.md](04-provenance-engine.md). RefactoringMiner and CodeTracker are method-level and Java-focused, so they are compared in the related work rather than run directly.

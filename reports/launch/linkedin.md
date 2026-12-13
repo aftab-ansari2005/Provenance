@@ -10,7 +10,7 @@ What we measured:
 - In an agent pilot built from real bugs, the agent with our tool kept the protective check in 22 of 32 runs, against 16 of 32 without, while finishing as many tasks.
 - A GitHub Action that warns on a pull request when it removes a guard with a recorded reason, tested live on Redis.
 
-Built by Aniket Singh Kushwaha, Aarish and Aftab, guided by Prof. Shailender Kumar.
+Built by Aftab Ansari and Aarish, guided by Prof. Shailender Kumar.
 
 Install: `uv tool install whyblame`
-Code and the full evaluation: https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence
+Code and the full evaluation: https://github.com/aftab-ansari2005/Provenance

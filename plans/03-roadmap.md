@@ -29,7 +29,7 @@ The research plan's milestone is "working provenance engine with git blame compa
 
 ## 3. Who does what
 
-**Aniket does all the parts:** engine, runs, annotation, evaluation, report and slides.
+**Aftab does all the parts:** engine, runs, annotation, evaluation, report and slides.
 
 **One small request to a teammate:** the agreement score needs a second person to label about 15 of the 60 lines. That's roughly 30–45 minutes of work, and it's the only part that can't be done alone. Without it, the report must say that one person labelled the gold set.
 
@@ -52,7 +52,7 @@ Built on 16 Nov, for the beta evaluation on 17 Nov (Phase II stages 3 and 6, fir
 
 ### Status on 9 Nov
 
-Labelling is done, ahead of plan. Claude labelled all 60 lines at Aniket's request, and the web UI exists (`uv run provenance ui`). The first accuracy table, on AI labels, is in `eval/results/gold_scores.json`:
+Labelling is done, ahead of plan. Claude labelled all 60 lines at Aftab's request, and the web UI exists (`uv run provenance ui`). The first accuracy table, on AI labels, is in `eval/results/gold_scores.json`:
 
 | Method | Weighted accuracy | 95% CI |
 |---|---:|---|
@@ -67,7 +67,7 @@ The full tracer beat B2 on 18 lines and lost on none (McNemar p < 0.001). **The 
 
 | Dates | Work | Done when |
 |---|---|---|
-| 10–11 Nov | Aniket labels 15 lines blind into `annotations_human.csv`, then runs the scorer with `--second` | Agreement and kappa exist, and disputed labels are settled |
+| 10–11 Nov | Aftab labels 15 lines blind into `annotations_human.csv`, then runs the scorer with `--second` | Agreement and kappa exist, and disputed labels are settled |
 | 11–12 Nov | Failure taxonomy from the per-line results, and the 14 Nov Layer C decision brought forward | Each wrong answer has a category |
 | 12–14 Nov | Fix what the failures show, if anything, then freeze the code | No rule changes after this |
 | 14–15 Nov | Final frozen run of every evaluation script | Every number in the report comes from one run |
@@ -93,7 +93,7 @@ Crawl Redis, Django and React, including Trac. Extend tracing to JavaScript and 
 
 **Next, in order:**
 
-1. Crawl Redis PRs and issues, then Django PRs. This needs a read-only GitHub token from Aniket, who decided on 16 Nov to skip it for now.
+1. Crawl Redis PRs and issues, then Django PRs. This needs a read-only GitHub token from Aftab, who decided on 16 Nov to skip it for now.
 2. Fetch Trac comments, which the CSV export doesn't include.
 3. Add meaning-based (embedding) search beside FTS5.
 4. Measure the explanations: when does Gemini abstain, and are the citations right?

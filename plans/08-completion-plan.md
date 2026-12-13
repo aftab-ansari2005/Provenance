@@ -19,7 +19,7 @@ Provenance traces any line of code back past reformats, renames and moves to the
 
 - The **Sem-7 final evaluation is on 27 Nov**, 5 days away.
 - Sem 8 turns the project into the final-year major project and ends in a **public MCP server release, with promotion**.
-- Aniket does all the build work, with Claude.
+- Aftab does all the build work, with Claude.
 - **Product first.** These are done properly:
   - A release anyone can install and use.
   - The CI check for protective code (RQ4).
@@ -54,8 +54,8 @@ What is open in the design docs (`plans/02`, `06`, `07`, `05`):
    - Deliver as .docx, plus a PDF.
 4. **Demo assets.**
    - Pre-warm the cache for 5–6 demo lines and blocks with `provenance explain`.
-   - Aniket records a backup screen capture, following `reports/2026-11-17-demo-script.md`.
-5. **Freeze and tag.** Run the full test suite, then tag `v0.1-project-i` on `main`. Aniket pushes, since the push needs his approval.
+   - Aftab records a backup screen capture, following `reports/2026-11-17-demo-script.md`.
+5. **Freeze and tag.** Run the full test suite, then tag `v0.1-project-i` on `main`. Aftab pushes, since the push needs his approval.
 
 **Exit:** report submitted, deck final, recording made, tag pushed.
 

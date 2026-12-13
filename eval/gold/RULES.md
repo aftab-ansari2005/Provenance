@@ -55,7 +55,7 @@ These examples are generic, so they don't hint at the answer for any sampled lin
 
 ## Who labelled
 
-**Development set** (`eval/gold`, lines L001–L060). Aniket asked for the labelling to be done by AI.
+**Development set** (`eval/gold`, lines L001–L060). Aftab asked for the labelling to be done by AI.
 
 1. **Claude** labelled all 60 lines on 9 Nov 2026 (`annotations_claude.csv`). Claude also built the method, so these are not independent labels. Every line was checked with `git log -L`, and with searches of parent commits for moved code. `sample_key.json` was not opened.
 2. **Gemini** (`gemini-3.8-flash`, a different vendor's model) labelled all 60 blind on 10 Nov (`annotations_gemini.csv`, raw replies in `gemini/`). It saw only these rules and the packet, never Claude's labels or any method's answers. It agreed on 45 of 60 lines (kappa 0.73).

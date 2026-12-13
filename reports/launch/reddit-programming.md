@@ -1,6 +1,6 @@
 **Title:** git blame points at the reformat. We built a tool that skips it, and measured how often that matters.
 
-**Link:** https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence
+**Link:** https://github.com/aftab-ansari2005/Provenance
 
 **Comment:**
 

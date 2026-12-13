@@ -225,7 +225,7 @@ This Mac is an **M1 with 8 GB RAM and 20 GB free disk**. The plan asks for 100 G
 | Project-I date | About 21 Nov 2026, two weeks from 7 Nov |
 | Agent study | Keep RQ5, using Gemini as the agent under test. |
 | LLM | Gemini API, replacing the local LLM. The model is pinned to `gemini-3.8-flash`, and the key stays in `.env`. |
-| Team | Aniket does all the work. |
+| Team | Aftab does all the work. |
 
 **Still to confirm:**
 

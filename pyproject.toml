@@ -3,9 +3,9 @@ name = "whyblame"
 version = "1.0.0"
 description = "git blame tells you who. whyblame tells you why: trace any line past reformats to the change and ticket that explain it, for you and your AI agents (MCP)."
 readme = "README.md"
-license = "Apache-2.0"
+license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Aniket Singh Kushwaha" }, { name = "Aarish" }, { name = "Aftab" }]
+authors = [{ name = "Aftab Ansari" }, { name = "Aarish" }]
 keywords = ["git", "blame", "mcp", "code-history", "provenance", "ai-agents", "code-review"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -34,9 +34,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence"
-Repository = "https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence"
-Issues = "https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/issues"
+Homepage = "https://github.com/aftab-ansari2005/Provenance"
+Repository = "https://github.com/aftab-ansari2005/Provenance"
+Issues = "https://github.com/aftab-ansari2005/Provenance/issues"
 
 [project.scripts]
 whyblame = "provenance.surfaces.cli:app"

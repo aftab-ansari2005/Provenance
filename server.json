@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Anikketsingh/whyblame",
+  "name": "io.github.aftab-ansari2005/whyblame",
   "title": "whyblame",
   "description": "Why does this code exist? Traces a line past reformats to the commit, ticket and PR behind it.",
   "repository": {
-    "url": "https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence",
+    "url": "https://github.com/aftab-ansari2005/Provenance",
     "source": "github"
   },
   "version": "1.0.0",

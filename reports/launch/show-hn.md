@@ -1,6 +1,6 @@
 **Title:** Show HN: Whyblame – git blame that skips reformats and tells your AI agent why a line exists
 
-**URL:** https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence
+**URL:** https://github.com/aftab-ansari2005/Provenance
 
 **First comment:**
 

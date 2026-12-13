@@ -11,4 +11,4 @@
 
 **Comparison.** `git blame -w -M -C -C` handles whitespace and moves but not reformatting, quote changes or renames. A hand-kept `.git-blame-ignore-revs` covers only the commits someone listed, and only whole commits. On held-out Django and Redis lines, whyblame is right 83.5% of the time against git's 69.2%. Example: Django's `make_password()` type check blames to "Reformatted code with Black"; whyblame lands on "Fixed #31375 -- Made make_password() accept only bytes or strings".
 
-`uv tool install whyblame`. Source and the full evaluation: https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence
+`uv tool install whyblame`. Source and the full evaluation: https://github.com/aftab-ansari2005/Provenance

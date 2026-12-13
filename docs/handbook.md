@@ -1,6 +1,6 @@
 # Provenance handbook: every document, the deck, talking points and the demo
 
-For Aniket, Aarish and Aftab, for the final evaluation on 27 November 2026. Paths are relative to the project folder, `~/Desktop/Sem7/Major Projects`, unless they are links.
+For Aftab Ansari and Aarish, for the final evaluation on 27 November 2026. Paths are relative to the project folder, `~/Desktop/Sem7/Major Projects`, unless they are links.
 
 **The deck:** https://claude.ai/artifact/GkJF7ceak6ogokUqj6325g (21 slides; the speaker notes are under each slide)
 
@@ -46,11 +46,11 @@ For Aniket, Aarish and Aftab, for the final evaluation on 27 November 2026. Path
 | What | Link |
 |---|---|
 | PyPI | https://pypi.org/project/whyblame/ |
-| GitHub repo | https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence |
-| GitHub release | https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/releases/tag/v1.0.0 |
+| GitHub repo | https://github.com/aftab-ansari2005/Provenance |
+| GitHub release | https://github.com/aftab-ansari2005/Provenance/releases/tag/v1.0.0 |
 | Marketplace | https://github.com/marketplace/actions/whyblame-protective-code-check |
 | MCP registry | https://registry.modelcontextprotocol.io/v0/servers?search=whyblame |
-| The CI warning on a real PR | https://github.com/Anikketsingh/redis/pull/1 (Files changed, `src/t_string.c` line 622) |
+| The CI warning on a real PR | historical Redis test-fork PR #1 (Files changed, `src/t_string.c` line 622) |
 
 ---
 
@@ -60,25 +60,25 @@ Four sections. Aim for about 15 minutes of slides plus an 8-minute demo, leaving
 
 | # | Slide | Speaker | Time |
 |---|---|---|---|
-| 1–4 | Cover, Team, The problem, What we are solving | **Aniket** | 3 min |
+| 1–4 | Cover, Team, The problem, What we are solving | **Aftab** | 3 min |
 | 5–8 | Three layers, The full system, Built lean, Protecting code in CI | **Aarish** | 4 min |
 | 9–13 | Agent asks first, Any model, Measuring honestly, Results, How much difference | **Aftab** | 4.5 min |
-| 14–15 | Three label-free checks, Trace to answer → **live demo** | **Aniket** | 1.5 min + demo |
-| 16–21 | Impact, Release, What we deliver, What's next, What we don't claim, Thank you | **Aniket** | 3 min |
+| 14–15 | Three label-free checks, Trace to answer → **live demo** | **Aftab** | 1.5 min + demo |
+| 16–21 | Impact, Release, What we deliver, What's next, What we don't claim, Thank you | **Aftab** | 3 min |
 
 ### Talking points, slide by slide
 
-**1. Cover (Aniket).** "Why does this line of code exist?" One sentence: we built working software that answers that from a repository's own history, gives the answer to AI agents before they delete code, and measured how well it works. Three of us will walk you through it.
+**1. Cover (Aftab).** "Why does this line of code exist?" One sentence: we built working software that answers that from a repository's own history, gives the answer to AI agents before they delete code, and measured how well it works. We'll walk you through it.
 
-**2. The team (Aniket, 30 s).** Aniket: the problem, then impact, delivery and what's next. Aarish: how it works. Aftab: agents, evaluation and results. Each says a line about themselves when their section starts.
+**2. The team (Aftab, 30 s).** Aftab covers the problem, impact, delivery and next steps; Aarish explains how it works. The team introduces itself at the start of its section.
 
-**3. The problem (Aniket).**
+**3. The problem (Aftab).**
 - `git blame` names the *last* commit that touched a line, which is often a reformat.
 - The example is `hashers.py:114`. git's strongest settings stop at the 2022 Black reformat, which says nothing. We trace it to the 2020 fix for ticket #31375, a deliberate type check.
 - That is exactly what an AI agent needs before it "simplifies" the check away.
 - Under git's strongest settings, 22.7% of Django's lines still land on a known formatting commit.
 
-**4. What we are solving (Aniket).** Find the change that *really* introduced a line, more accurately than git's best setup, and hand that evidence to an agent. Everything else (the ticket, the explanation, the warning) starts from that one commit, so we built that foundation and measured it on a frozen, held-out test set. *Hand over to Aarish.*
+**4. What we are solving (Aftab).** Find the change that *really* introduced a line, more accurately than git's best setup, and hand that evidence to an agent. Everything else (the ticket, the explanation, the warning) starts from that one commit, so we built that foundation and measured it on a frozen, held-out test set. *Hand over to Aarish.*
 
 **5. Three layers (Aarish).**
 - **A, classify:** tree-sitter compares token streams; equal tokens means a cosmetic change. 35,104 Django commits in 5.2 minutes on an 8 GB laptop.
@@ -100,23 +100,23 @@ Four sections. Aim for about 15 minutes of slides plus an 8-minute demo, leaving
 
 **12. Results (Aftab).** **83.5%** against git's best **69.2%**: 20 lines won, 2 lost, p < 0.001. Layer C adds 7 right answers and loses none (p = 0.016). The 95% CI is 67.6–96.7%. The development set scored 89.5%, and we report the drop.
 
-**13. How much difference it makes (Aftab).** Lead with **RQ5**: with the tool, the agent kept the guard in 22 of 32 runs, against 16 of 32 without (6 to 0 in the pairs that differed, p = 0.031), and finished as many tasks. Tell the `string2ll` story: without the tool, the agent deleted the "0" special case and broke parsing; with it, it asked `why_line` and kept it. Then RQ2 60.7% top-10, RQ3 abstained on 10 of 10, RQ4 2.7% = 3.3× the base rate (so it only warns), RQ6 6 min on a laptop. *Hand back to Aniket.*
+**13. How much difference it makes (Aftab).** Lead with **RQ5**: with the tool, the agent kept the guard in 22 of 32 runs, against 16 of 32 without (6 to 0 in the pairs that differed, p = 0.031), and finished as many tasks. Tell the `string2ll` story: without the tool, the agent deleted the "0" special case and broke parsing; with it, it asked `why_line` and kept it. Then RQ2 60.7% top-10, RQ3 abstained on 10 of 10, RQ4 2.7% = 3.3× the base rate (so it only warns), RQ6 6 min on a laptop. *Hand back to Aftab.*
 
-**14. Three label-free checks (Aniket).** 99.91% of what we call cosmetic keeps Python's own syntax tree, an independent oracle. Lines landing on known formatting commits fall from 22.7% to 1.7%. Redis changes only 0.3%, and we report per repo.
+**14. Three label-free checks (Aftab).** 99.91% of what we call cosmetic keeps Python's own syntax tree, an independent oracle. Lines landing on known formatting commits fall from 22.7% to 1.7%. Redis changes only 0.3%, and we report per repo.
 
-**15. From trace to answer (Aniket) → LIVE DEMO.** A real Gemini answer citing ticket #31375. Gemini sees only the evidence, must cite it, and abstains otherwise; replies are cached, so the demo works offline. **Switch to the demo now** (Section 3).
+**15. From trace to answer (Aftab) → LIVE DEMO.** A real Gemini answer citing ticket #31375. Gemini sees only the evidence, must cite it, and abstains otherwise; replies are cached, so the demo works offline. **Switch to the demo now** (Section 3).
 
-**16. What changes if this works (Aniket).** Safer AI-assisted code: the agent asks before deleting. For developers: "why is this here?" becomes one query. For open source: an automatic skip list with 95.7% overlap with Django's hand-made one. For research: a reproducible benchmark.
+**16. What changes if this works (Aftab).** Safer AI-assisted code: the agent asks before deleting. For developers: "why is this here?" becomes one query. For open source: an automatic skip list with 95.7% overlap with Django's hand-made one. For research: a reproducible benchmark.
 
-**17. whyblame 1.0, live and public (Aniket).** It's on PyPI (`uv tool install whyblame`), the GitHub Marketplace and the official MCP registry, published 27 November. If there's network, run `uvx whyblame --version` live. It has 281 tests, a changelog, and one script that reproduces every number. Report, Appendix D.
+**17. whyblame 1.0, live and public (Aftab).** It's on PyPI (`uv tool install whyblame`), the GitHub Marketplace and the official MCP registry, published 27 November. If there's network, run `uvx whyblame --version` live. It has 281 tests, a changelog, and one script that reproduces every number. Report, Appendix D.
 
-**18. What we deliver today (Aniket).** A working product, evidence behind every line, six measured research questions, one reproduce command, the report, the deck and the demo, plus the live release.
+**18. What we deliver today (Aftab).** A working product, evidence behind every line, six measured research questions, one reproduce command, the report, the deck and the demo, plus the live release.
 
-**19. What comes next (Aniket).** Validate: a blind human check of the labels, and a larger agent study. Improve: recognise rewritten guards and deprecations, better Redis evidence, search by meaning. Publish and grow: the paper, open datasets, more languages, an editor extension. Each item answers a weakness we measured.
+**19. What comes next (Aftab).** Validate: a blind human check of the labels, and a larger agent study. Improve: recognise rewritten guards and deprecations, better Redis evidence, search by meaning. Publish and grow: the paper, open datasets, more languages, an editor extension. Each item answers a weakness we measured.
 
-**20. What we don't claim (Aniket).** AI labels; the CI check is a nudge, not a gate; RQ5 is a pilot; it's not equally good on every repo, and not fully local (Gemini). Own these before the panel finds them.
+**20. What we don't claim (Aftab).** AI labels; the CI check is a nudge, not a gate; RQ5 is a pilot; it's not equally good on every repo, and not fully local (Gemini). Own these before the panel finds them.
 
-**21. Thank you (Aniket).** Repeat the one-line version: before an agent deletes a line, it can now ask why that line exists and get an answer backed by evidence. Questions.
+**21. Thank you (Aftab).** Repeat the one-line version: before an agent deletes a line, it can now ask why that line exists and get an answer backed by evidence. Questions.
 
 ---
 
@@ -135,7 +135,7 @@ uv run provenance ui                                              # leave it run
 uvx whyblame --version                                            # whyblame 1.0.0 (warms the download)
 ```
 
-Open tabs in this order: (1) http://127.0.0.1:8765/#django:django/contrib/auth/hashers.py:114, (2) https://github.com/Anikketsingh/redis/pull/1 → Files changed → `src/t_string.c` 622, (3) VS Code on `~/whyblame-compat/django` with Claude Code and whyblame connected (see `docs/try-it-yourself.md` §5), (4) a terminal in an empty folder.
+Open tabs in this order: (1) http://127.0.0.1:8765/#django:django/contrib/auth/hashers.py:114, (2) historical Redis test-fork PR #1 → Files changed → `src/t_string.c` 622, (3) VS Code on `~/whyblame-compat/django` with Claude Code and whyblame connected (see `docs/try-it-yourself.md` §5), (4) a terminal in an empty folder.
 
 | Step | Where | Do | Say |
 |---|---|---|---|

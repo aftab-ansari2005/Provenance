@@ -66,11 +66,11 @@ cd /tmp && uv venv t && source t/bin/activate && pip install whyblame && whyblam
 4. Tick **"Publish this action to the GitHub Marketplace"**. The first time, GitHub asks you to accept the Marketplace agreement, and it needs 2FA on your account.
 5. Choose the categories **Code quality** and **Security**, then Publish.
 
-**d. The MCP registry.** Done 27 Nov 2026: `io.github.Anikketsingh/whyblame` 1.0.0 is active.
+**d. The MCP registry.** The previous registry entry used the former maintainer's GitHub namespace. For this repository, publish a new entry as `io.github.aftab-ansari2005/whyblame`; do not treat it as active until the registry accepts it.
 
 ```bash
 brew install mcp-publisher        # or download it from github.com/modelcontextprotocol/registry/releases
-mcp-publisher login github        # opens the browser; sign in as Anikketsingh
+mcp-publisher login github        # opens the browser; sign in as aftab-ansari2005
 mcp-publisher publish             # run in the project folder; it reads server.json
 ```
 
@@ -78,7 +78,7 @@ mcp-publisher publish             # run in the project folder; it reads server.j
 
 - https://pypi.org/project/whyblame/ shows 1.0.0.
 - The Marketplace page appears on the release.
-- This returns the entry:
+- After publishing the new entry, this should return it:
   ```bash
   curl "https://registry.modelcontextprotocol.io/v0/servers?search=whyblame"
   ```

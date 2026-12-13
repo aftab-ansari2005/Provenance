@@ -5,9 +5,9 @@ whyblame 1.0.0 is live. This guide uses the **published** package, the way any s
 | Where it's published | Link |
 |---|---|
 | PyPI | https://pypi.org/project/whyblame/ |
-| GitHub release | https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/releases/tag/v1.0.0 |
+| GitHub release | https://github.com/aftab-ansari2005/Provenance/releases/tag/v1.0.0 |
 | GitHub Marketplace (the Action) | https://github.com/marketplace/actions/whyblame-protective-code-check |
-| Official MCP registry | https://registry.modelcontextprotocol.io/v0/servers?search=whyblame (`io.github.Anikketsingh/whyblame`) |
+| Official MCP registry | Target ID: `io.github.aftab-ansari2005/whyblame` (publish the new entry before relying on registry discovery) |
 
 Two ways to run it:
 
@@ -137,7 +137,7 @@ For the fifth tool, `explain_line`, add `"env": {"GEMINI_API_KEY": "<your key>"}
 | **A local model (Ollama `qwen3:4b`)** | `cd ~/whyblame-compat/django && codex --oss -m qwen3:4b`, after the Codex line above |
 | **Clients that take a URL** | Run `whyblame mcp ~/whyblame-compat/django --http` and give the client `http://127.0.0.1:8766/mcp` |
 
-**Finding it in the registry.** Registry-aware clients and directories list it as `io.github.Anikketsingh/whyblame`. They install it as `uvx whyblame mcp <repo>`, which is exactly the config above.
+**Finding it in the registry.** After publishing the new entry, registry-aware clients and directories will list it as `io.github.aftab-ansari2005/whyblame`. They install it as `uvx whyblame mcp <repo>`, which is exactly the config above.
 
 ### 5.3 What to ask, one tool at a time
 
@@ -188,7 +188,7 @@ A guard with no recorded reason gives no warning. For example, removing the `isi
 
 ### 6.2 On GitHub (the Marketplace Action)
 
-The live example is https://github.com/Anikketsingh/redis/pull/1, under "Files changed", at `src/t_string.c` line 622. To add it to any repository, save this as `.github/workflows/whyblame.yml`:
+The live example is historical Redis test-fork PR #1, under "Files changed", at `src/t_string.c` line 622. To add it to any repository, save this as `.github/workflows/whyblame.yml`:
 
 ```yaml
 on: pull_request
@@ -201,7 +201,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: Anikketsingh/Provenance-Aware-Code-Intelligence@v1
+      - uses: aftab-ansari2005/Provenance@v1
 ```
 
 Open a pull request that deletes a guard with a recorded reason, and the warning appears on the changed line. It warns, never blocks, and never runs the PR's code.

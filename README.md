@@ -1,14 +1,14 @@
 # whyblame
 
-<!-- mcp-name: io.github.Anikketsingh/whyblame -->
+<!-- mcp-name: io.github.aftab-ansari2005/whyblame -->
 
 **`git blame` tells you who. `whyblame` tells you why.**
 
-[PyPI](https://pypi.org/project/whyblame/) · [GitHub Marketplace](https://github.com/marketplace/actions/whyblame-protective-code-check) · [MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=whyblame) (`io.github.Anikketsingh/whyblame`) · [Release notes](https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/releases/tag/v1.0.0)
+[PyPI](https://pypi.org/project/whyblame/) · [GitHub Marketplace](https://github.com/marketplace/actions/whyblame-protective-code-check) · [MCP registry](https://registry.modelcontextprotocol.io/v0/servers?search=whyblame) (`io.github.aftab-ansari2005/whyblame`) · [Release notes](https://github.com/aftab-ansari2005/Provenance/releases/tag/v1.0.0)
 
 `git blame` names the last commit that touched a line, and that is often a reformat, a rename or a move. `whyblame` traces the line back past those to the change that really gave it its behaviour, and attaches the ticket or pull request that explains it. It answers you in the terminal and a local web UI, and it answers AI coding agents over MCP, **before** they delete a check whose purpose they can't see.
 
-![The web UI tracing a Django line past a Black reformat to the 2020 fix and its ticket](https://raw.githubusercontent.com/Anikketsingh/Provenance-Aware-Code-Intelligence/main/docs/images/ui.png)
+![The web UI tracing a Django line past a Black reformat to the 2020 fix and its ticket](https://raw.githubusercontent.com/aftab-ansari2005/Provenance/main/docs/images/ui.png)
 
 ## Quickstart (about 30 seconds)
 
@@ -57,7 +57,7 @@ whyblame check . --base main --head HEAD # a branch
 
 The same check runs on every pull request as a GitHub Action. It warns on the changed line and never blocks:
 
-![The Action warning on a pull request that removed a size check from Redis's SETRANGE, citing PR #13505](https://raw.githubusercontent.com/Anikketsingh/Provenance-Aware-Code-Intelligence/main/docs/images/action-warning.png)
+![The Action warning on a pull request that removed a size check from Redis's SETRANGE, citing PR #13505](https://raw.githubusercontent.com/aftab-ansari2005/Provenance/main/docs/images/action-warning.png)
 
 ```yaml
 on: pull_request
@@ -70,7 +70,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: Anikketsingh/Provenance-Aware-Code-Intelligence@v1
+      - uses: aftab-ansari2005/Provenance@v1
 ```
 
 Agents get the same check through the `check_change` MCP tool: call it after editing and before committing.
@@ -94,7 +94,7 @@ On a held-out test set of 60 lines from Django and Redis, this finds the right c
 | CI warning hits a guard that later had to be restored | 0.80% (base rate) | **2.7%**, 3.3× the base rate |
 | Agent keeps the guard (16-case pilot, 32 paired runs) | 16 of 32 | **22 of 32**, with as many tasks done (p = 0.031) |
 
-Every number comes from `eval/reproduce.py`. The full results are in [eval/results/summary.md](https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/blob/main/eval/results/summary.md), and the analysis, including where it doesn't help, is in [reports/analysis.md](https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/blob/main/reports/analysis.md). The labels are AI labels, as stated throughout.
+Every number comes from `eval/reproduce.py`. The full results are in [eval/results/summary.md](https://github.com/aftab-ansari2005/Provenance/blob/main/eval/results/summary.md), and the analysis, including where it doesn't help, is in [reports/analysis.md](https://github.com/aftab-ansari2005/Provenance/blob/main/reports/analysis.md). The labels are AI labels, as stated throughout.
 
 ## More commands
 
@@ -113,11 +113,13 @@ The index lives inside your repo's git directory (`.git/provenance/`), so nothin
 
 ## The research behind it
 
-This is a B.Tech major project at Delhi Technological University, by Aniket Singh Kushwaha, Aarish and Aftab, guided by Prof. Shailender Kumar. The design is in [plans/](https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/tree/main/plans), and the full write-up is in [reports/](https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence/tree/main/reports).
+This is a B.Tech major project at Delhi Technological University, maintained here by Aftab Ansari and guided by Prof. Shailender Kumar. The design is in [plans/](https://github.com/aftab-ansari2005/Provenance/tree/main/plans), and the full write-up is in [reports/](https://github.com/aftab-ansari2005/Provenance/tree/main/reports).
 
 ### Development setup
 
 ```bash
+git clone https://github.com/aftab-ansari2005/Provenance.git
+cd Provenance
 uv sync
 uv run pytest            # Gemini is never called; `-m live` checks a real key
 ```
@@ -161,6 +163,6 @@ The final report is built from these results by `reports/final/build.py` (Word a
 
 The labelling rules are in `eval/gold/RULES.md`. The gold labels are AI labels: Claude labelled every line, and Gemini checked them blind. The rules file says exactly how.
 
-## Licence
+## License
 
-Apache-2.0
+MIT

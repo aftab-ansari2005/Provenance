@@ -16,7 +16,7 @@ uv run provenance explain django django/contrib/auth/hashers.py 114
 Then open these in browser tabs, in order:
 
 1. The UI at `http://127.0.0.1:8765/#django:django/contrib/auth/hashers.py:114`.
-2. The live PR: https://github.com/Anikketsingh/redis/pull/1. Use its "Files changed" tab, scrolled to `src/t_string.c` line 622.
+2. The live PR: historical Redis test-fork PR #1. Use its "Files changed" tab, scrolled to `src/t_string.c` line 622.
 3. The two agent clients from your compatibility runs (`plans/10-final-steps.md`), each opened on `~/whyblame-compat/django`, with the task text ready to paste.
 4. A terminal in an empty folder for the install.
 

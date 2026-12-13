@@ -24,7 +24,7 @@ The first public release: install from PyPI and use it with any MCP client and m
 
   Guards are matched by their token stream, so reformatting or moving code never triggers it. Each finding cites the commit and ticket behind the guard, with a deterministic history score; no language model is involved. A finding is reported at a score of 0.85 or more. That threshold was chosen on guard removals from before 2020 only, then frozen.
 - **The `check_change` MCP tool.** Agents run the same check on their uncommitted edits.
-- **A GitHub Action** (`uses: Anikketsingh/Provenance-Aware-Code-Intelligence@v1`). It warns on the changed line of a pull request and never blocks. It runs read-only and never executes the pull request's code. It caches the index, so a later run takes about 30 seconds. Tested live on a real pull request.
+- **A GitHub Action** (`uses: aftab-ansari2005/Provenance@v1`). It warns on the changed line of a pull request and never blocks. It runs read-only and never executes the pull request's code. It caches the index, so a later run takes about 30 seconds. Tested live on a real pull request.
 - **Forks.** On a fork, links point at the project it was forked from: the `upstream` remote, `WHYBLAME_GITHUB_REPO`, or, in the Action, the parent repository.
 
 ## 0.3.0 (2026-11-22): the discussion behind every change

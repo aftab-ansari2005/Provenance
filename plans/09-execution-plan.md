@@ -21,7 +21,7 @@ This is the working plan. It is ordered by **phase, not date**: finish a phase, 
 **Owners:**
 
 - **CLAUDE** builds in this repo.
-- **YOU** is Aniket: accounts, publishing, apps on this laptop, recording, rehearsal.
+- **YOU** is Aftab: accounts, publishing, apps on this laptop, recording, rehearsal.
 - **BOTH** means Claude prepares everything and you do one step.
 
 **Rough effort:**
@@ -302,7 +302,7 @@ Save as `eval/data/guard_events.jsonl`. Split by date: **tune on events before 2
 
 **4.7 Prepare the release (CLAUDE).**
 - Version `1.0.0`, a `CHANGELOG.md`, and the README completed with the compatibility table.
-- `server.json` for the official MCP registry, and the PyPI ownership marker `mcp-name: io.github.Anikketsingh/whyblame` in the README.
+- `server.json` for the official MCP registry, and the PyPI ownership marker `mcp-name: io.github.aftab-ansari2005/whyblame` in the README.
 - `uv build`, then check the wheel's contents, then upload to TestPyPI (if you added a TestPyPI token) and install it into a new venv from there.
 - Draft the GitHub release notes.
 
@@ -467,7 +467,7 @@ Allowed in parallel:
 2. React (1.9 and 2.7); Django and Redis are enough.
 3. The HTTP transport (4.1); stdio covers every desktop client.
 4. The RQ5 pilot shrinks to 10 cases, with 1 seed.
-5. PyPI. Release on GitHub instead, installable with `uvx --from git+https://github.com/Anikketsingh/Provenance-Aware-Code-Intelligence whyblame`.
+5. PyPI. Release on GitHub instead, installable with `uvx --from git+https://github.com/aftab-ansari2005/Provenance whyblame`.
 
 **Never cut:**
 
